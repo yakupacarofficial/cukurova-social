@@ -1,0 +1,38 @@
+import { type ClassValue, clsx } from 'clsx'
+import { twMerge } from 'tailwind-merge'
+
+export function cn(...inputs: ClassValue[]) {
+    return twMerge(clsx(inputs))
+}
+
+export function formatDate(date: string | Date): string {
+    const d = new Date(date)
+    const now = new Date()
+    const diff = now.getTime() - d.getTime()
+
+    const seconds = Math.floor(diff / 1000)
+    const minutes = Math.floor(seconds / 60)
+    const hours = Math.floor(minutes / 60)
+    const days = Math.floor(hours / 24)
+
+    if (seconds < 60) {
+        return 'şimdi'
+    } else if (minutes < 60) {
+        return `${minutes} dk önce`
+    } else if (hours < 24) {
+        return `${hours} saat önce`
+    } else if (days < 7) {
+        return `${days} gün önce`
+    } else {
+        return d.toLocaleDateString('tr-TR', {
+            day: 'numeric',
+            month: 'short',
+            year: d.getFullYear() !== now.getFullYear() ? 'numeric' : undefined,
+        })
+    }
+}
+
+export function truncateText(text: string, maxLength: number): string {
+    if (text.length <= maxLength) return text
+    return text.slice(0, maxLength) + '...'
+}

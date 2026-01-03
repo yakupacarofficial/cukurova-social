@@ -1,0 +1,14 @@
+
+import { Module } from '@nestjs/common';
+import { ChatGateway } from './chat.gateway';
+import { ChatService } from './chat.service';
+import { ChatController } from './chat.controller';
+import { SupabaseModule } from '../../supabase/supabase.module';
+
+@Module({
+    imports: [SupabaseModule],
+    controllers: [ChatController],
+    providers: [ChatGateway, ChatService],
+    exports: [ChatGateway],
+})
+export class ChatModule { }
